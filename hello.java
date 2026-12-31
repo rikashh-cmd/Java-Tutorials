@@ -1,13 +1,13 @@
-import java.io.Serializable;
+public class StudentRecord {
+    public static void main(String[] args) {
+        String record = "S0001,Nimal,67,76";
+        String[] fields = record.split(",");
 
-class Student implements Serializable {
-    private static final long serialVersionUID = 1L;
+        String summary = String.format(
+            "ID: %s | Name: %-10s | Marks: %s, %s",
+            fields[0], fields[1], fields[2], fields[3]
+        );
 
-    String name;
-    transient String password;
-
-    Student(String name, String password) {
-        this.name = name;
-        this.password = password;
+        System.out.println(summary);
     }
 }
