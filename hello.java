@@ -1,20 +1,13 @@
-import java.io.*;
+import java.io.Serializable;
 
-public class CopyFile {
-    public static void main(String[] args) {
-        try (
-            BufferedReader reader = new BufferedReader(new FileReader("input.txt"));
-            PrintWriter writer = new PrintWriter(new FileWriter("output.txt"))
-        ) {
-            String line;
+class Student implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-            while ((line = reader.readLine()) != null) {
-                writer.println(line.toUpperCase());
-            }
+    String name;
+    transient String password;
 
-            System.out.println("Copied text to output.txt");
-        } catch (IOException e) {
-            System.out.println("File problem: " + e.getMessage());
-        }
+    Student(String name, String password) {
+        this.name = name;
+        this.password = password;
     }
 }
