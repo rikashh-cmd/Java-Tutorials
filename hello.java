@@ -1,15 +1,20 @@
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.io.*;
 
-public class FindHexValues {
+public class CopyFile {
     public static void main(String[] args) {
-        String text = "Values: 0x12, 0XABC, and 0xG";
+        try (
+            BufferedReader reader = new BufferedReader(new FileReader("input.txt"));
+            PrintWriter writer = new PrintWriter(new FileWriter("output.txt"))
+        ) {
+            String line;
 
-        Pattern pattern = Pattern.compile("0[xX][0-9a-fA-F]+");
-        Matcher matcher = pattern.matcher(text);
+            while ((line = reader.readLine()) != null) {
+                writer.println(line.toUpperCase());
+            }
 
-        while (matcher.find()) {
-            System.out.println(matcher.group());
+            System.out.println("Copied text to output.txt");
+        } catch (IOException e) {
+            System.out.println("File problem: " + e.getMessage());
         }
     }
 }
