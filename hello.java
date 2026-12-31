@@ -1,5 +1,5 @@
-class hello{
+class Main {
     public static void main(String[] args) {
-        System.out.print("hiikkkk");
+        System.out.println("Hello, World!");
     }
 }
